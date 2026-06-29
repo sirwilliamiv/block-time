@@ -1,0 +1,23 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    env:
+      - 'DOCKER_BUILDKIT=1'
+    args:
+      - -c
+      - |
+        docker build \
+          --build-arg CALCOM_TELEMETRY_DISABLED=1 \
+          --build-arg MAX_OLD_SPACE_SIZE=6144 \
+          --build-arg NEXT_PUBLIC_WEBAPP_URL=https://block-time-4u7sv2246a-uk.a.run.app \
+          --build-arg DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy \
+          -t us-east4-docker.pkg.dev/block-time-prod/block-time/web:v1 \
+          -t us-east4-docker.pkg.dev/block-time-prod/block-time/web:latest \
+          .
+images:
+  - us-east4-docker.pkg.dev/block-time-prod/block-time/web:v1
+  - us-east4-docker.pkg.dev/block-time-prod/block-time/web:latest
+options:
+  machineType: E2_HIGHCPU_32
+  diskSizeGb: 100
+timeout: 3600s

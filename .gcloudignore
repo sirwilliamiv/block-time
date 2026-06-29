@@ -1,0 +1,17 @@
+# What NOT to upload to Cloud Build. Keep .yarn (Dockerfile COPYs it) and all
+# source; the image runs its own `yarn install`, so deps aren't needed here.
+.git/
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+.turbo/
+**/.turbo/
+dist/
+**/dist/
+coverage/
+**/coverage/
+test-results/
+**/test-results/
+*.log
+.DS_Store

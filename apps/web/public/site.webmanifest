@@ -1,0 +1,18 @@
+{
+    "name": "Block Time",
+    "short_name": "Block Time",
+    "description": "Scheduling infrastructure — pick a block.",
+    "icons": [
+        {
+            "src": "/block-time-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ],
+    "theme_color": "#0b0c0e",
+    "background_color": "#0b0c0e",
+    "display_override": ["minimal-ui"],
+    "display": "standalone",
+    "scope": "/",
+    "start_url": "/"  
+}
